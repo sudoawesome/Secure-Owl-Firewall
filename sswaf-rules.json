@@ -12,7 +12,7 @@
       "id": 1000,
       "enabled": true,
       "target": "REQUEST_URI",
-      "pattern": "(?:\\.\\.\\/){2,}",
+      "pattern": "(?:\\.\\.\\/){2}",
       "transformations": [
         "urlDecode",
         "normalizePath"
@@ -154,24 +154,6 @@
       ]
     },
     {
-      "id": 1007,
-      "enabled": true,
-      "target": "REQUEST_URI",
-      "pattern": "\\/(?:wwwroot|makefile|document_root|error_log)",
-      "transformations": [
-        "lowercase",
-        "urlDecode",
-        "normalizePath"
-      ],
-      "action": "block",
-      "severity": 3,
-      "message": "Sensitive path access attempt",
-      "tags": [
-        "disclosure",
-        "system"
-      ]
-    },
-    {
       "id": 1008,
       "enabled": true,
       "target": "REQUEST_URI",
@@ -290,6 +272,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:eval|assert|preg_replace\\s*\\(.*e\\s*[,)])\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -308,6 +291,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:curl_exec|shell_exec|passthru|system|proc_open|popen|exec)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -326,6 +310,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:fopen|fwrite|fputs|fclose|fsockopen|pfsockopen|fgets|file_get_contents|file_put_contents)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -344,6 +329,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:phpinfo|posix_(?:kill|mkfifo|setpgid|setsid|setuid)|proc_(?:close|get_status|nice|terminate))\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -362,6 +348,7 @@
       "target": "REQUEST_URI",
       "pattern": "gzinflate\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -450,6 +437,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:benchmark|sleep)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -486,6 +474,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:;|\\|)\\s*(?:cat|ls|id|whoami|echo|bash|sh|awk|sed|wget|curl|ping|nc|ncat|python|perl|ruby|php|getent)\\b",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -536,6 +525,7 @@
       "target": "REQUEST_URI",
       "pattern": "['\\\"];\\s*--",
       "transformations": [
+        "plusToSpace",
         "urlDecode"
       ],
       "action": "block",
@@ -553,6 +543,7 @@
       "target": "REQUEST_URI",
       "pattern": "['\\\"](?:\\s+(?:AND|OR)\\s+['\\\"][^'\\\"]*['\\\"]=['\\\"]|(?:\\s+(?:AND|OR)\\s+\\d+=\\d+))",
       "transformations": [
+        "plusToSpace",
         "urlDecode"
       ],
       "action": "block",
@@ -570,9 +561,9 @@
       "target": "REQUEST_URI",
       "pattern": "waitfor\\s+delay\\s",
       "transformations": [
+        "plusToSpace",
         "lowercase",
-        "urlDecode",
-        "removeWhitespace"
+        "urlDecode"
       ],
       "action": "block",
       "severity": 1,
@@ -608,6 +599,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:database|db_name|schema_name)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -626,6 +618,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:\\bcase\\s+when\\b.*?\\bthen\\b|select\\b.*?\\bhaving\\s+)",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -693,6 +686,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:__proto__|constructor\\s*(?:\\.|\\]\\s*\\[)\\s*prototype)",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -727,6 +721,7 @@
       "target": "REQUEST_URI",
       "pattern": "\\([\\s]*[&|!][\\s]*\\(|objectclass\\s*[=*]",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -761,6 +756,7 @@
       "target": "REQUEST_URI",
       "pattern": "declare\\s*@|xp_(?:cmdshell|enumgroups|loginconfig|logininfo|msver|sprintf|sscanf|reg(?:read|write|delete))",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -780,6 +776,7 @@
       "target": "REQUEST_URI",
       "pattern": "json_(?:extract|depth|type|length|keys|value|set|insert|replace|remove)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -798,6 +795,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:md5|sha[12]?|sha(?:256|384|512))\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -816,6 +814,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:dbms_pipe|receive_message)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -854,6 +853,7 @@
       "target": "REQUEST_URI",
       "pattern": "\\b(?:elt|extractvalue|updatexml|exp)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -884,11 +884,88 @@
       ]
     },
     {
+      "id": 1244,
+      "enabled": true,
+      "target": "REQUEST_URI",
+      "pattern": "data:\\s*text\\/html",
+      "transformations": [
+        "plusToSpace",
+        "lowercase",
+        "urlDecode",
+        "htmlEntityDecode"
+      ],
+      "action": "block",
+      "severity": 2,
+      "message": "Data URI with text/html content in URI",
+      "tags": [
+        "xss",
+        "data-uri",
+        "injection"
+      ]
+    },
+    {
+      "id": 1245,
+      "enabled": true,
+      "target": "REQUEST_URI",
+      "pattern": "\\[[^\\]]{1,80}\\]\\s*\\.\\s*(?:map|find|forEach|filter|some|every|reduce|findIndex)\\s*\\(\\s*(?:alert|confirm|prompt|eval|Function)\\b",
+      "transformations": [
+        "plusToSpace",
+        "lowercase",
+        "urlDecode",
+        "htmlEntityDecode"
+      ],
+      "action": "block",
+      "severity": 2,
+      "message": "Array higher-order function with XSS callback in URI",
+      "tags": [
+        "xss",
+        "injection"
+      ]
+    },
+    {
+      "id": 1246,
+      "enabled": true,
+      "target": "REQUEST_URI",
+      "pattern": "(?<![a-z])union(?:\\*\\/)?(?:\\s|\\/\\*.*?\\*\\/|\\()+(?:(?:all|distinct)(?:\\s|\\/\\*.*?\\*\\/|\\()+)?select(?:\\s|\\/\\*.*?\\*\\/|\\()+(?:\\*|null\\b|\\d+\\s*(?:,|--|#|\\/\\*|\\)|$|from\\b)|@@|0x|['\"]|[a-z_]\\w*\\s*\\(|[a-z0-9]*[_.][a-z0-9_.]*|[a-z]\\w*(?:\\s*,\\s*[a-z_]\\w*){0,20}\\s+from\\b)",
+      "transformations": [
+        "plusToSpace",
+        "lowercase",
+        "urlDecode"
+      ],
+      "action": "block",
+      "severity": 1,
+      "message": "UNION-based SQL injection in URI",
+      "tags": [
+        "sqli",
+        "injection",
+        "union"
+      ]
+    },
+    {
+      "id": 1247,
+      "enabled": true,
+      "target": "REQUEST_URI",
+      "pattern": "<script[\\s\\/>]",
+      "transformations": [
+        "plusToSpace",
+        "urlDecode",
+        "htmlEntityDecode"
+      ],
+      "action": "block",
+      "severity": 2,
+      "message": "Script tag injection in URI",
+      "tags": [
+        "xss",
+        "injection"
+      ]
+    },
+    {
       "id": 1219,
       "enabled": true,
       "target": "REQUEST_URI",
       "pattern": "(?:\\\"|')?\\s*(?:on(?:mouse(?:over|out|down|up|move|enter|leave)|click|dblclick|focus|blur|load|error|submit|reset|change|select|key(?:down|up|press)|touch(?:start|end|move)|animation(?:start|end|iteration)|transition(?:end|run|start)|wheel|scroll|resize|abort|unload|before(?:unload|print|toggle)|after(?:print)|drag(?:start|end|over|enter|leave|drop)?|input|invalid|play|pause|progress|search|toggle|waiting|pageshow|pointerenter|pointermove|pointerrawupdate|auxclick|afterscriptexecute|loadstart|start)\\s*=)",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -907,6 +984,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:alert|prompt|confirm)\\s*(?:\\?\\.\\(|\\(|\\.(?:call|apply|bind)\\s*\\()",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -924,6 +1002,7 @@
       "target": "REQUEST_URI",
       "pattern": "javascript\\s*:",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "htmlEntityDecode"
@@ -959,6 +1038,7 @@
       "target": "REQUEST_URI",
       "pattern": "autofocus\\s*=",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -989,40 +1069,6 @@
       "tags": [
         "rfi",
         "injection"
-      ]
-    },
-    {
-      "id": 1301,
-      "enabled": true,
-      "target": "REQUEST_URI",
-      "pattern": "(?:\\/|%2f)localhost",
-      "transformations": [
-        "lowercase",
-        "urlDecode"
-      ],
-      "action": "block",
-      "severity": 3,
-      "message": "Localhost reference in URI",
-      "tags": [
-        "ssrf",
-        "probe"
-      ]
-    },
-    {
-      "id": 1302,
-      "enabled": true,
-      "target": "REQUEST_URI",
-      "pattern": "(?:\\/|%2f)pingserver",
-      "transformations": [
-        "lowercase",
-        "urlDecode"
-      ],
-      "action": "block",
-      "severity": 3,
-      "message": "Pingserver reference in URI",
-      "tags": [
-        "ssrf",
-        "probe"
       ]
     },
     {
@@ -1061,78 +1107,25 @@
       ]
     },
     {
-      "_comment": "=== REQUEST_URI: Malicious Patterns & Shells (1400-1499) ==="
-    },
-    {
-      "id": 1400,
+      "id": 1305,
       "enabled": true,
       "target": "REQUEST_URI",
-      "pattern": "(?:c99|r57|b374k|wso|php|web|b4tm4n|g00nshell|phpspy|simattacker|ashiyane|azrail|lostdc|nghshell|ru24post)shell",
+      "pattern": "(?:(?:https?|wss?|gopher|dict|ftp|ldap|tftp):[\\/\\\\]{1,2}|(?:^|[=&\\s])[\\/\\\\]{2})(?:[^\\/\\\\@?#\\s]*@)?(?:127(?:\\.\\d{1,3}){1,3}|localhost|0(?:\\.0){0,3}|\\[(?:0*:){1,7}0*1?\\]|\\[(?:0*:){1,6}ffff:(?:127\\.[\\d.]+|7f[0-9a-f]{2}:[0-9a-f]{1,4})\\]|2130706433|0x7f[0-9a-f]*(?:\\.(?:0x)?[0-9a-f]+){0,3}|0177[0-7]*(?:\\.[0-7]+){0,3})\\.?(?=[:\\/\\\\?#&\\s!]|$)",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
       "action": "block",
-      "severity": 1,
-      "message": "Web shell access attempt",
-      "tags": [
-        "shell",
-        "backdoor"
-      ]
-    },
-    {
-      "id": 1401,
-      "enabled": true,
-      "target": "REQUEST_URI",
-      "pattern": "\\/(?:0day|vuln|sqlpatch|indoxploi)",
-      "transformations": [
-        "lowercase",
-        "urlDecode",
-        "normalizePath"
-      ],
-      "action": "block",
       "severity": 2,
-      "message": "Known exploit path access",
+      "message": "SSRF attempt: URL to a loopback address in URI",
       "tags": [
-        "exploit",
+        "ssrf",
         "probe"
       ]
     },
     {
-      "id": 1403,
-      "enabled": true,
-      "target": "REQUEST_URI",
-      "pattern": "\\/(?:db|mysql)-?admin",
-      "transformations": [
-        "lowercase",
-        "urlDecode",
-        "normalizePath"
-      ],
-      "action": "block",
-      "severity": 2,
-      "message": "Database admin tool access attempt",
-      "tags": [
-        "probe",
-        "disclosure"
-      ]
-    },
-    {
-      "id": 1404,
-      "enabled": true,
-      "target": "REQUEST_URI",
-      "pattern": "\\/(?:f?ckfinder|fck\\/|f?ckeditor|fullclick)",
-      "transformations": [
-        "lowercase",
-        "urlDecode",
-        "normalizePath"
-      ],
-      "action": "block",
-      "severity": 3,
-      "message": "Vulnerable editor probe",
-      "tags": [
-        "probe",
-        "exploit"
-      ]
+      "_comment": "=== REQUEST_URI: Malicious Patterns & Shells (1400-1499) ==="
     },
     {
       "id": 1405,
@@ -1150,23 +1143,6 @@
       "tags": [
         "probe",
         "exploit"
-      ]
-    },
-    {
-      "id": 1406,
-      "enabled": true,
-      "target": "REQUEST_URI",
-      "pattern": "\\/(?:vbforum|vbulletin)(?:\\/)?",
-      "transformations": [
-        "lowercase",
-        "urlDecode",
-        "normalizePath"
-      ],
-      "action": "block",
-      "severity": 5,
-      "message": "vBulletin probe",
-      "tags": [
-        "probe"
       ]
     },
     {
@@ -1192,6 +1168,7 @@
       "target": "REQUEST_URI",
       "pattern": "(?:\\+{3,}|-{6,}|,{3,}|\\?{3,})",
       "transformations": [
+        "plusToSpace",
         "urlDecode"
       ],
       "action": "block",
@@ -1251,20 +1228,36 @@
       ]
     },
     {
-      "id": 1506,
+      "id": 1507,
       "enabled": true,
       "target": "REQUEST_URI",
-      "pattern": "\\shttps?:\\/",
+      "pattern": "%[0-9a-f]{2}",
       "transformations": [
         "urlDecode"
       ],
       "action": "block",
       "severity": 3,
-      "message": "Embedded URL scheme in URI (srcset/redirect probe)",
+      "message": "Excessive URL encoding in URI (evasion attempt)",
       "tags": [
-        "probe",
         "evasion",
-        "ssrf"
+        "encoding"
+      ]
+    },
+    {
+      "id": 1508,
+      "enabled": true,
+      "target": "REQUEST_URI",
+      "pattern": "&(?:(?:lt|gt|quot|apos|colon|lpar|rpar|lsqb|lbrack|rsqb|rbrack|period|equals|percnt);|#0*(?:3[479]|4[016]|58|6[012]|9[13]);|#x0*(?:2[25789e]|3[acde]|5[bd]);|(?:amp|#0*38|#x0*26);(?:#|[a-z]))",
+      "transformations": [
+        "urlDecode",
+        "htmlEntityDecode"
+      ],
+      "action": "block",
+      "severity": 3,
+      "message": "Excessive HTML entity encoding in URI (evasion attempt)",
+      "tags": [
+        "evasion",
+        "encoding"
       ]
     },
     {
@@ -1283,12 +1276,13 @@
         "removeWhitespace"
       ],
       "action": "block",
-      "severity": 2,
-      "message": "CMS DoS attack attempt (CVE-2018-6389)",
+      "severity": 3,
+      "message": "Probe: load-scripts/load-styles DoS request (CVE-2018-6389)",
       "tags": [
         "cms",
         "dos",
-        "cve-2018-6389"
+        "cve-2018-6389",
+        "probe"
       ]
     },
     {
@@ -1302,12 +1296,13 @@
         "normalizePath"
       ],
       "action": "block",
-      "severity": 2,
-      "message": "Direct PHP execution in wp-content directory",
+      "severity": 3,
+      "message": "Probe: direct request for a PHP file in wp-content",
       "tags": [
         "cms",
         "rce",
-        "shell"
+        "shell",
+        "probe"
       ]
     },
     {
@@ -1321,11 +1316,12 @@
         "normalizePath"
       ],
       "action": "block",
-      "severity": 2,
-      "message": "Direct access to wp-admin includes directory",
+      "severity": 3,
+      "message": "Probe: direct request to the wp-admin includes directory",
       "tags": [
         "cms",
-        "hardening"
+        "hardening",
+        "probe"
       ]
     },
     {
@@ -1339,11 +1335,12 @@
         "normalizePath"
       ],
       "action": "block",
-      "severity": 2,
-      "message": "Direct PHP execution in wp-includes root",
+      "severity": 3,
+      "message": "Probe: direct request for a PHP file in the wp-includes root",
       "tags": [
         "cms",
-        "hardening"
+        "hardening",
+        "probe"
       ]
     },
     {
@@ -1357,11 +1354,12 @@
         "normalizePath"
       ],
       "action": "block",
-      "severity": 2,
-      "message": "PHP execution in TinyMCE langs directory",
+      "severity": 3,
+      "message": "Probe: PHP file request in the TinyMCE langs directory",
       "tags": [
         "cms",
-        "hardening"
+        "hardening",
+        "probe"
       ]
     },
     {
@@ -1375,11 +1373,12 @@
         "normalizePath"
       ],
       "action": "block",
-      "severity": 2,
-      "message": "Direct access to theme-compat directory",
+      "severity": 3,
+      "message": "Probe: direct request to the theme-compat directory",
       "tags": [
         "cms",
-        "hardening"
+        "hardening",
+        "probe"
       ]
     },
     {
@@ -1391,6 +1390,7 @@
       "target": "QUERY_STRING",
       "pattern": "concat\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -1409,9 +1409,9 @@
       "target": "QUERY_STRING",
       "pattern": "order\\s+by\\s+\\d+--",
       "transformations": [
+        "plusToSpace",
         "lowercase",
-        "urlDecode",
-        "removeWhitespace"
+        "urlDecode"
       ],
       "action": "block",
       "severity": 2,
@@ -1427,6 +1427,7 @@
       "target": "QUERY_STRING",
       "pattern": "(?:benchmark|sleep)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -1566,6 +1567,7 @@
       "target": "QUERY_STRING",
       "pattern": "(?:root_path|outfile)\\s*=",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -1592,23 +1594,6 @@
       "tags": [
         "traversal",
         "evasion"
-      ]
-    },
-    {
-      "id": 2201,
-      "enabled": true,
-      "target": "QUERY_STRING",
-      "pattern": "127\\.0\\.0\\.1|localhost|loopback",
-      "transformations": [
-        "lowercase",
-        "urlDecode"
-      ],
-      "action": "block",
-      "severity": 3,
-      "message": "Loopback reference in query string",
-      "tags": [
-        "ssrf",
-        "probe"
       ]
     },
     {
@@ -1664,6 +1649,23 @@
       ]
     },
     {
+      "id": 2206,
+      "enabled": true,
+      "target": "QUERY_STRING",
+      "pattern": "(?:\\.\\.\\/){2}",
+      "transformations": [
+        "urlDecode",
+        "normalizePath"
+      ],
+      "action": "block",
+      "severity": 2,
+      "message": "Path traversal attempt in query string",
+      "tags": [
+        "traversal",
+        "lfi"
+      ]
+    },
+    {
       "id": 2310,
       "enabled": true,
       "target": "QUERY_STRING",
@@ -1687,6 +1689,7 @@
       "target": "QUERY_STRING",
       "pattern": "(?:;|\\|)\\s*(?:cat|ls|id|whoami|echo|bash|sh|awk|sed|wget|curl|ping|nc|ncat|python|perl|ruby|php|getent)\\b",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -1737,6 +1740,7 @@
       "target": "QUERY_STRING",
       "pattern": "['\\\"];\\s*--",
       "transformations": [
+        "plusToSpace",
         "urlDecode"
       ],
       "action": "block",
@@ -1754,6 +1758,7 @@
       "target": "QUERY_STRING",
       "pattern": "['\\\"](?:\\s+(?:AND|OR)\\s+['\\\"][^'\\\"]*['\\\"]=['\\\"]|(?:\\s+(?:AND|OR)\\s+\\d+=\\d+))",
       "transformations": [
+        "plusToSpace",
         "urlDecode"
       ],
       "action": "block",
@@ -1771,9 +1776,9 @@
       "target": "QUERY_STRING",
       "pattern": "waitfor\\s+delay\\s",
       "transformations": [
+        "plusToSpace",
         "lowercase",
-        "urlDecode",
-        "removeWhitespace"
+        "urlDecode"
       ],
       "action": "block",
       "severity": 1,
@@ -1820,11 +1825,30 @@
       ]
     },
     {
+      "id": 2302,
+      "enabled": true,
+      "target": "QUERY_STRING",
+      "pattern": "(?:(?:https?|wss?|gopher|dict|ftp|ldap|tftp):[\\/\\\\]{1,2}|(?:^|[=&\\s])[\\/\\\\]{2})(?:[^\\/\\\\@?#\\s]*@)?(?:127(?:\\.\\d{1,3}){1,3}|localhost|0(?:\\.0){0,3}|\\[(?:0*:){1,7}0*1?\\]|\\[(?:0*:){1,6}ffff:(?:127\\.[\\d.]+|7f[0-9a-f]{2}:[0-9a-f]{1,4})\\]|2130706433|0x7f[0-9a-f]*(?:\\.(?:0x)?[0-9a-f]+){0,3}|0177[0-7]*(?:\\.[0-7]+){0,3})\\.?(?=[:\\/\\\\?#&\\s!]|$)",
+      "transformations": [
+        "plusToSpace",
+        "lowercase",
+        "urlDecode"
+      ],
+      "action": "block",
+      "severity": 2,
+      "message": "SSRF attempt: URL to a loopback address in query string",
+      "tags": [
+        "ssrf",
+        "probe"
+      ]
+    },
+    {
       "id": 2324,
       "enabled": true,
       "target": "QUERY_STRING",
       "pattern": "(?:__proto__|constructor\\s*(?:\\.|\\]\\s*\\[)\\s*prototype)",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -1859,6 +1883,7 @@
       "target": "QUERY_STRING",
       "pattern": "\\([\\s]*[&|!][\\s]*\\(|objectclass\\s*[=*]",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -1893,6 +1918,7 @@
       "target": "QUERY_STRING",
       "pattern": "declare\\s*@|xp_(?:cmdshell|enumgroups|loginconfig|logininfo|msver|sprintf|sscanf|reg(?:read|write|delete))",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -1912,6 +1938,7 @@
       "target": "QUERY_STRING",
       "pattern": "json_(?:extract|depth|type|length|keys|value|set|insert|replace|remove)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -1930,6 +1957,7 @@
       "target": "QUERY_STRING",
       "pattern": "gzinflate\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -1985,6 +2013,7 @@
       "target": "QUERY_STRING",
       "pattern": "(?:md5|sha[12]?|sha(?:256|384|512))\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -2003,6 +2032,7 @@
       "target": "QUERY_STRING",
       "pattern": "(?:dbms_pipe|receive_message)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -2041,6 +2071,7 @@
       "target": "QUERY_STRING",
       "pattern": "\\b(?:elt|extractvalue|updatexml|exp)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -2090,11 +2121,121 @@
       ]
     },
     {
+      "id": 2342,
+      "enabled": true,
+      "target": "QUERY_STRING",
+      "pattern": "%[0-9a-f]{2}",
+      "transformations": [
+        "urlDecode"
+      ],
+      "action": "block",
+      "severity": 3,
+      "message": "Excessive URL encoding in query string (evasion attempt)",
+      "tags": [
+        "evasion",
+        "encoding"
+      ]
+    },
+    {
+      "id": 2347,
+      "enabled": true,
+      "target": "QUERY_STRING",
+      "pattern": "&(?:(?:lt|gt|quot|apos|colon|lpar|rpar|lsqb|lbrack|rsqb|rbrack|period|equals|percnt);|#0*(?:3[479]|4[016]|58|6[012]|9[13]);|#x0*(?:2[25789e]|3[acde]|5[bd]);|(?:amp|#0*38|#x0*26);(?:#|[a-z]))",
+      "transformations": [
+        "urlDecode",
+        "htmlEntityDecode"
+      ],
+      "action": "block",
+      "severity": 3,
+      "message": "Excessive HTML entity encoding in query string (evasion attempt)",
+      "tags": [
+        "evasion",
+        "encoding"
+      ]
+    },
+    {
+      "id": 2343,
+      "enabled": true,
+      "target": "QUERY_STRING",
+      "pattern": "data:\\s*text\\/html",
+      "transformations": [
+        "plusToSpace",
+        "lowercase",
+        "urlDecode",
+        "htmlEntityDecode"
+      ],
+      "action": "block",
+      "severity": 2,
+      "message": "Data URI with text/html content in query string",
+      "tags": [
+        "xss",
+        "data-uri",
+        "injection"
+      ]
+    },
+    {
+      "id": 2344,
+      "enabled": true,
+      "target": "QUERY_STRING",
+      "pattern": "\\[[^\\]]{1,80}\\]\\s*\\.\\s*(?:map|find|forEach|filter|some|every|reduce|findIndex)\\s*\\(\\s*(?:alert|confirm|prompt|eval|Function)\\b",
+      "transformations": [
+        "plusToSpace",
+        "lowercase",
+        "urlDecode",
+        "htmlEntityDecode"
+      ],
+      "action": "block",
+      "severity": 2,
+      "message": "Array higher-order function with XSS callback in query string",
+      "tags": [
+        "xss",
+        "injection"
+      ]
+    },
+    {
+      "id": 2345,
+      "enabled": true,
+      "target": "QUERY_STRING",
+      "pattern": "(?<![a-z])union(?:\\*\\/)?(?:\\s|\\/\\*.*?\\*\\/|\\()+(?:(?:all|distinct)(?:\\s|\\/\\*.*?\\*\\/|\\()+)?select(?:\\s|\\/\\*.*?\\*\\/|\\()+(?:\\*|null\\b|\\d+\\s*(?:,|--|#|\\/\\*|\\)|$|from\\b)|@@|0x|['\"]|[a-z_]\\w*\\s*\\(|[a-z0-9]*[_.][a-z0-9_.]*|[a-z]\\w*(?:\\s*,\\s*[a-z_]\\w*){0,20}\\s+from\\b)",
+      "transformations": [
+        "plusToSpace",
+        "lowercase",
+        "urlDecode"
+      ],
+      "action": "block",
+      "severity": 1,
+      "message": "UNION-based SQL injection in query string",
+      "tags": [
+        "sqli",
+        "injection",
+        "union"
+      ]
+    },
+    {
+      "id": 2346,
+      "enabled": true,
+      "target": "QUERY_STRING",
+      "pattern": "<script[\\s\\/>]",
+      "transformations": [
+        "plusToSpace",
+        "urlDecode",
+        "htmlEntityDecode"
+      ],
+      "action": "block",
+      "severity": 2,
+      "message": "Script tag injection in query string",
+      "tags": [
+        "xss",
+        "injection"
+      ]
+    },
+    {
       "id": 2325,
       "enabled": true,
       "target": "QUERY_STRING",
       "pattern": "(?:database|db_name|schema_name)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -2113,6 +2254,7 @@
       "target": "QUERY_STRING",
       "pattern": "(?:\\bcase\\s+when\\b.*?\\bthen\\b|select\\b.*?\\bhaving\\s+)",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -2130,6 +2272,7 @@
       "target": "QUERY_STRING",
       "pattern": "(?:\\\"|')?\\s*(?:on(?:mouse(?:over|out|down|up|move|enter|leave)|click|dblclick|focus|blur|load|error|submit|reset|change|select|key(?:down|up|press)|touch(?:start|end|move)|animation(?:start|end|iteration)|transition(?:end|run|start)|wheel|scroll|resize|abort|unload|before(?:unload|print|toggle)|after(?:print)|drag(?:start|end|over|enter|leave|drop)?|input|invalid|play|pause|progress|search|toggle|waiting|pageshow|pointerenter|pointermove|pointerrawupdate|auxclick|afterscriptexecute|loadstart|start)\\s*=)",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -2148,6 +2291,7 @@
       "target": "QUERY_STRING",
       "pattern": "(?:alert|prompt|confirm)\\s*(?:\\?\\.\\(|\\(|\\.(?:call|apply|bind)\\s*\\()",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode"
       ],
@@ -2165,6 +2309,7 @@
       "target": "QUERY_STRING",
       "pattern": "javascript\\s*:",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "htmlEntityDecode"
@@ -2377,6 +2522,7 @@
       "target": "COOKIE",
       "pattern": "(?:benchmark|sleep)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -2396,6 +2542,7 @@
       "target": "COOKIE",
       "pattern": "(?:concat|char|cast|convert)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -2415,6 +2562,7 @@
       "target": "COOKIE",
       "pattern": "(?:<|%3c|&lt;?|\\\\u003c|\\\\x3c)\\s*script",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "htmlEntityDecode"
@@ -2434,6 +2582,7 @@
       "target": "COOKIE",
       "pattern": "(?:href|src)\\s*=\\s*[\"'`]?javascript:",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "htmlEntityDecode"
@@ -2453,6 +2602,7 @@
       "target": "COOKIE",
       "pattern": "(?:eval|assert|preg_replace)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -2472,6 +2622,7 @@
       "target": "COOKIE",
       "pattern": "(?:shell_exec|passthru|system|exec|popen)\\s*\\(",
       "transformations": [
+        "plusToSpace",
         "lowercase",
         "urlDecode",
         "removeWhitespace"
@@ -2507,7 +2658,7 @@
       "id": 6008,
       "enabled": true,
       "target": "COOKIE",
-      "pattern": "(?:\\.\\.\\/){2,}",
+      "pattern": "(?:\\.\\.\\/){2}",
       "transformations": [
         "urlDecode",
         "normalizePath"
@@ -2609,6 +2760,41 @@
       ]
     },
     {
+      "id": 6021,
+      "enabled": true,
+      "target": "COOKIE",
+      "pattern": "%[0-9a-f]{2}",
+      "transformations": [
+        "urlDecode"
+      ],
+      "action": "block",
+      "severity": 3,
+      "message": "Excessive URL encoding in cookie (evasion attempt)",
+      "tags": [
+        "evasion",
+        "encoding",
+        "cookie"
+      ]
+    },
+    {
+      "id": 6022,
+      "enabled": true,
+      "target": "COOKIE",
+      "pattern": "&(?:(?:lt|gt|quot|apos|colon|lpar|rpar|lsqb|lbrack|rsqb|rbrack|period|equals|percnt);|#0*(?:3[479]|4[016]|58|6[012]|9[13]);|#x0*(?:2[25789e]|3[acde]|5[bd]);|(?:amp|#0*38|#x0*26);(?:#|[a-z]))",
+      "transformations": [
+        "urlDecode",
+        "htmlEntityDecode"
+      ],
+      "action": "block",
+      "severity": 3,
+      "message": "Excessive HTML entity encoding in cookie (evasion attempt)",
+      "tags": [
+        "evasion",
+        "encoding",
+        "cookie"
+      ]
+    },
+    {
       "_comment": "=== COOKIE: Character & Pattern Anomalies (6100-6199) ==="
     },
     {
@@ -2657,23 +2843,6 @@
       "tags": [
         "traversal",
         "lfi",
-        "cookie"
-      ]
-    },
-    {
-      "id": 6105,
-      "enabled": true,
-      "target": "COOKIE",
-      "pattern": "'",
-      "transformations": [
-        "urlDecode"
-      ],
-      "action": "block",
-      "severity": 3,
-      "message": "Unescaped single quote in cookie",
-      "tags": [
-        "sqli",
-        "injection",
         "cookie"
       ]
     },
@@ -3001,14 +3170,14 @@
       "id": 5028,
       "enabled": true,
       "target": "POST",
-      "pattern": "(?:0x00|\\{0\\})",
+      "pattern": "0x00",
       "transformations": [
         "lowercase",
         "urlDecode"
       ],
       "action": "block",
       "severity": 3,
-      "message": "Null byte hex notation or format string in POST",
+      "message": "Null byte hex notation in POST",
       "tags": [
         "probe",
         "injection",
@@ -3104,6 +3273,125 @@
         "lfi",
         "wrapper",
         "rce"
+      ]
+    },
+    {
+      "id": 5034,
+      "enabled": true,
+      "target": "POST",
+      "pattern": "%[0-9a-f]{2}",
+      "transformations": [
+        "urlDecode"
+      ],
+      "action": "block",
+      "severity": 3,
+      "message": "Excessive URL encoding in POST data (evasion attempt)",
+      "tags": [
+        "evasion",
+        "encoding"
+      ]
+    },
+    {
+      "id": 5037,
+      "enabled": true,
+      "target": "POST",
+      "pattern": "&(?:(?:lt|gt|quot|apos|colon|lpar|rpar|lsqb|lbrack|rsqb|rbrack|period|equals|percnt);|#0*(?:3[479]|4[016]|58|6[012]|9[13]);|#x0*(?:2[25789e]|3[acde]|5[bd]);|(?:amp|#0*38|#x0*26);(?:#|[a-z]))",
+      "transformations": [
+        "urlDecode",
+        "htmlEntityDecode"
+      ],
+      "action": "block",
+      "severity": 3,
+      "message": "Excessive HTML entity encoding in POST data (evasion attempt)",
+      "tags": [
+        "evasion",
+        "encoding"
+      ]
+    },
+    {
+      "id": 5035,
+      "enabled": true,
+      "target": "POST",
+      "pattern": "(?<![a-z])union(?:\\*\\/)?(?:\\s|\\/\\*.*?\\*\\/|\\()+(?:(?:all|distinct)(?:\\s|\\/\\*.*?\\*\\/|\\()+)?select(?:\\s|\\/\\*.*?\\*\\/|\\()+(?:\\*|null\\b|\\d+\\s*(?:,|--|#|\\/\\*|\\)|$|from\\b)|@@|0x|['\"]|[a-z_]\\w*\\s*\\(|[a-z0-9]*[_.][a-z0-9_.]*|[a-z]\\w*(?:\\s*,\\s*[a-z_]\\w*){0,20}\\s+from\\b)",
+      "transformations": [
+        "lowercase",
+        "urlDecode"
+      ],
+      "action": "block",
+      "severity": 1,
+      "message": "UNION-based SQL injection in POST data",
+      "tags": [
+        "sqli",
+        "injection",
+        "union"
+      ]
+    },
+    {
+      "id": 5036,
+      "enabled": true,
+      "target": "POST",
+      "pattern": "\\.\\.[\\/\\\\]+(?:etc[\\/\\\\](?:passwd|shadow|hosts|group)|proc[\\/\\\\]self|windows[\\/\\\\]win\\.ini|boot\\.ini|wp-config\\.php|\\.env\\b|\\.ssh[\\/\\\\]|\\.htpasswd)",
+      "transformations": [
+        "lowercase",
+        "urlDecode"
+      ],
+      "action": "block",
+      "severity": 2,
+      "message": "Path traversal to a sensitive file in POST data",
+      "tags": [
+        "traversal",
+        "lfi"
+      ]
+    },
+    {
+      "_comment": "=== FILES: Uploaded File Names (7000-7099) ==="
+    },
+    {
+      "id": 7000,
+      "enabled": true,
+      "target": "FILES",
+      "pattern": "[<>]",
+      "transformations": [
+        "urlDecode"
+      ],
+      "action": "block",
+      "severity": 2,
+      "message": "Markup in an uploaded file name",
+      "tags": [
+        "upload",
+        "xss"
+      ]
+    },
+    {
+      "id": 7001,
+      "enabled": true,
+      "target": "FILES",
+      "pattern": "(?:^|[\\/\\\\])\\.\\.(?:[\\/\\\\]|$)",
+      "transformations": [
+        "urlDecode"
+      ],
+      "action": "block",
+      "severity": 2,
+      "message": "Path traversal in an uploaded file name",
+      "tags": [
+        "upload",
+        "traversal"
+      ]
+    },
+    {
+      "id": 7002,
+      "enabled": true,
+      "target": "FILES",
+      "pattern": "[\\x00-\\x1f\\x7f]",
+      "transformations": [
+        "urlDecode"
+      ],
+      "action": "block",
+      "severity": 2,
+      "message": "Control character (e.g. null byte) in an uploaded file name",
+      "tags": [
+        "upload",
+        "null-byte"
       ]
     }
   ]
