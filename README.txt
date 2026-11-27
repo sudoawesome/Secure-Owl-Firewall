@@ -2,8 +2,8 @@
 Contributors: sajbersove
 Tags: firewall, security, waf, protection
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 3.0.0
+Tested up to: 7.2
+Stable tag: 3.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -172,3 +172,8 @@ Rate-limit values from filters are kept within the ranges of the settings page.
 * Log: compact entries, a clearer log viewer, a 10 MB size cap, and a warning when the log cannot be written.
 * Uninstall removes all plugin data, on every site of a network.
 * Updated security rules.
+
+= 3.0.1 =
+* Compatible with WordPress 7.2 and PHP 8.6.
+* Hardened request body handling.
+* Fewer false positives when uploading files.

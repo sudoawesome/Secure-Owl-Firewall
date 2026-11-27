@@ -7,9 +7,8 @@
 	Author: Sajber Sove
 	Author URI: https://sajbersove.rs
 	Requires at least: 5.0
-	Tested up to: 7.1
-	Stable tag: 3.0.0
-	Version:    3.0.0
+	Stable tag: 3.0.1
+	Version:    3.0.1
 	Requires PHP: 7.4
 	Text Domain: secure-owl-firewall
 	License: GPLv2 or later
@@ -22,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // ── Constants ────────────────────────────────────────────────────────────────
 if ( ! defined( 'SSWAF_VERSION' ) ) {
-	define( 'SSWAF_VERSION', '3.0.0' );
+	define( 'SSWAF_VERSION', '3.0.1' );
 }
 
 if ( ! defined( 'SSWAF_FILE' ) ) {
@@ -612,6 +611,40 @@ function sswaf_uploaded_file_names( $files ) {
 	}
 
 	return $names;
+}
+
+/**
+ * Whether $post['name'] is the copy of an uploaded file's name that WordPress's own uploader
+ * (plupload) posts to wp-admin/async-upload.php, which never reads it. That copy is left to the FILES
+ * rules, like the name in $files: the POST rules blocked ordinary names there ("Alert (1).jpg",
+ * "Sleep (2).png"), and they are kept off file names on purpose. Only on that script ($script is
+ * SCRIPT_FILENAME), only when the field equals an uploaded name, and only next to the uploader's own
+ * fields: a handler elsewhere, or one reading its own fields here, may read $_POST['name'], and a file
+ * sent with the same name must not take that out of the POST rules. Fields that sites add to the
+ * uploader through filters keep the POST rules on the name.
+ */
+function sswaf_is_upload_name_copy( $post, $files, $script ) {
+	$uploader_fields = array( 'name', 'action', '_wpnonce', 'post_id', 'post_data', 'type', 'tab', 'short', 'image_resize' );
+
+	if ( ! isset( $post['name'] ) || ! is_string( $post['name'] ) || '' === $post['name'] ) {
+		return false;
+	}
+
+	if ( array() !== array_diff( array_map( 'strval', array_keys( $post ) ), $uploader_fields ) ) {
+		return false;
+	}
+
+	if ( ! in_array( $post['name'], sswaf_uploaded_file_names( $files ), true ) ) {
+		return false;
+	}
+
+	if ( ! is_string( $script ) || '' === $script || false !== strpos( $script, "\0" ) ) {
+		return false;
+	}
+
+	$upload_script = realpath( ABSPATH . 'wp-admin/async-upload.php' );
+
+	return false !== $upload_script && realpath( $script ) === $upload_script;
 }
 
 // ── POST Data Flattener ──────────────────────────────────────────────────────
@@ -2044,10 +2077,13 @@ function sswaf_inspect_request_body( $body, $content_length ) {
 	// Invalid JSON decodes to null, like JSON null: nothing a handler could read.
 	$values = $as_json ? sswaf_flatten_post( json_decode( $body, true ), 0, true ) : array();
 	if ( $as_form ) {
+		// parse_str() stops at a NUL byte up to PHP 8.5 and throws a ValueError for one from PHP 8.6:
+		// the fields before it are read, as PHP and WordPress read them, on every version.
+		$form = substr( $body, 0, strcspn( $body, "\0" ) );
 		// Like PHP and WordPress, parse_str() reads the first max_input_vars fields and warns about the
 		// rest; that warning is up to the client, so the firewall does not let it into the PHP log.
 		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- client-triggered warning about ignored fields
-		@parse_str( $body, $params );
+		@parse_str( $form, $params );
 		$values = array_merge( $values, sswaf_flatten_post( $params, 0, true ) );
 	}
 
@@ -2269,7 +2305,13 @@ function sswaf_core() {
 
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- WAF inspects all POST data for malicious content, nonce not applicable
 	if ( $post_scanning && isset( $grouped['POST'] ) && ! empty( $_POST ) ) {
-		$post_values = sswaf_flatten_post( $_POST, 0, true );
+		$post = $_POST;
+		// The uploader's copy of the file name is checked with the uploaded names, below.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- raw upload names and script path, only compared
+		if ( isset( $_SERVER['SCRIPT_FILENAME'] ) && sswaf_is_upload_name_copy( $post, $_FILES, $_SERVER['SCRIPT_FILENAME'] ) ) {
+			unset( $post['name'] );
+		}
+		$post_values = sswaf_flatten_post( $post, 0, true );
 
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		$hit = sswaf_match_rules( $grouped['POST'], $post_values );
